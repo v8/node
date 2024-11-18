@@ -163,6 +163,7 @@ static int StartWatchdogThread() {
     uv_sem_destroy(&start_io_thread_semaphore);
     return -err;
   }
+#ifndef __Fuchsia__
 #ifdef __MVS__
   // Start the thread that receives SIGUSR1 (see SigUsr1Posting()) instead of
   // registering the handler here: this thread's mask blocks SIGUSR1 on z/OS.
@@ -216,6 +217,7 @@ static int StartDebugSignalHandler() {
   // receives it, including a signal that is already pending. Unblocking it here
   // would also make this thread, whose signals zosCreateSignalHandler()
   // blocks, a receiver of SIGUSR1.
+#endif  // !__Fuchsia__
   return 0;
 }
 #endif  // __POSIX__
