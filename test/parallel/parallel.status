@@ -64,6 +64,11 @@ test-repl-preview-timeout: SKIP
 test-buffer-indexof: SKIP
 test-global: SKIP
 
+# Tests requiring MinorMS, which is removed from V8
+# crbug.com/591681238
+test-performance-gc-minor-ms: SKIP
+test-v8-collect-gc-profile-minor-ms: SKIP
+
 # https://github.com/nodejs/node/issues/51862
 test-fs-read-stream-concurrent-reads: PASS, FLAKY
 # Temporarily skip for https://crrev.com/c/2960211
