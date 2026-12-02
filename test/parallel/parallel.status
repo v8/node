@@ -69,6 +69,9 @@ test-global: SKIP
 test-performance-gc-minor-ms: SKIP
 test-v8-collect-gc-profile-minor-ms: SKIP
 
+# Temporary disable to add new function to external string extension
+test-buffer-bytelength-strings: SKIP
+
 # https://github.com/nodejs/node/issues/51862
 test-fs-read-stream-concurrent-reads: PASS, FLAKY
 # Temporarily skip for https://crrev.com/c/2960211
